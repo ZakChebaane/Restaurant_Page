@@ -1,4 +1,6 @@
 import steakImage from './steak.png';
+import {loadMenuPage} from "./loadMenuPage.js";
+import {loadAboutPage} from "./loadAboutPage.js";
 
 export function loadHomePage () {
     const nav = document.querySelector("nav");
@@ -9,6 +11,19 @@ export function loadHomePage () {
         const navButton = document.createElement("button");
         navButton.textContent = buttonNames[i];
         nav.appendChild(navButton);
+        navButton.addEventListener("click", (e) => {
+            // empty page
+            nav.textContent = "";
+            mydiv.textContent = "";
+            // call new function
+            if (e.target.textContent === "Home") {
+                loadHomePage();
+            } else if (e.target.textContent === "Menu") {
+                loadMenuPage();
+            } else if (e.target.textContent === "About") {
+                loadAboutPage();
+            }
+        });
     }
     const title = document.createElement("h1");
     const paragraph = document.createElement("div");
